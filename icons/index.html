@@ -1,0 +1,1557 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="manifest" href="manifest.json">
+    <title>Calculateur Expert - Productivité Cheptel Laitier Algérien</title>
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --secondary: #4CAF50;
+            --accent: #FF9800;
+            --light: #E8F5E9;
+            --dark: #1B5E20;
+            --warning: #FF5722;
+            --success: #4CAF50;
+            --info: #2196F3;
+            --cream: #FFF8E1;
+            --brown: #8D6E63;
+            --white: #FFFFFF;
+            --gray: #F5F5F5;
+            --text: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f9f9f9 0%, #e8f5e9 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(to right, var(--dark), var(--primary));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab:hover {
+            background: var(--light);
+        }
+
+        .nav-tab.active {
+            background: var(--white);
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .nav-tab i {
+            font-size: 1.3rem;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Widgets */
+        .dashboard-widgets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .widget {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--primary);
+        }
+
+        .widget.warning {
+            border-left-color: var(--warning);
+        }
+
+        .widget.success {
+            border-left-color: var(--success);
+        }
+
+        .widget.info {
+            border-left-color: var(--info);
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .widget-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .widget-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .widget-subtitle {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Calculator Grid */
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Input Groups */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .input-with-unit {
+            display: flex;
+            align-items: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-with-unit:focus-within {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .input-with-unit input {
+            flex: 1;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .unit {
+            padding: 0 15px;
+            background: var(--gray);
+            color: #666;
+            font-weight: 500;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Quality Indicators */
+        .quality-indicators {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .indicator-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .indicator-row:last-child {
+            border-bottom: none;
+        }
+
+        .indicator-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .indicator-value {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .good { color: var(--success); }
+        .warning { color: var(--warning); }
+        .danger { color: #f44336; }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card.butter { border-top-color: #FFD700; }
+        .product-card.cheese { border-top-color: #8B4513; }
+        .product-card.yogurt { border-top-color: #87CEEB; }
+
+        .product-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .butter .product-icon { background: #FFF9C4; color: #FFD700; }
+        .cheese .product-icon { background: #EFEBE9; color: #8B4513; }
+        .yogurt .product-icon { background: #E3F2FD; color: #2196F3; }
+
+        /* Results Table */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .results-table th {
+            background: var(--light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .results-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .dashboard-widgets {
+                grid-template-columns: 1fr;
+            }
+            
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>    <div style="text-align:center; padding:20px; background:#fff;">
+        <img src="logo.png" style="max-width:180px; height:auto;">
+        <div style="width:80px; height:3px; background:#e65100; margin:10px auto;"></div>
+    </div>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>
+                <i class="fas fa-calculator"></i>
+                VLMetric Calculateur Expert de Productivité Laitière
+            </h1>
+            <p>Analyse complète de votre cheptel laitier algérien - Production, Santé, Reproduction et Transformation</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Tableau de Bord
+            </button>
+            <button class="nav-tab" data-tab="production">
+                <i class="fas fa-wine-bottle"></i> Production Laitière
+            </button>
+            <button class="nav-tab" data-tab="sante">
+                <i class="fas fa-heartbeat"></i> Santé & Reproduction
+            </button>
+            <button class="nav-tab" data-tab="economie">
+                <i class="fas fa-chart-line"></i> Rentabilité
+            </button>
+            <button class="nav-tab" data-tab="transformation">
+                <i class="fas fa-industry"></i> Transformation
+            </button>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-widgets">
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3 class="widget-title"><i class="fas fa-wine-bottle"></i> Production Totale</h3>
+                        <span class="widget-subtitle">Annuelle</span>
+                    </div>
+                    <div class="widget-value" id="widgetProduction">0 L</div>
+                    <div class="widget-subtitle">Moyenne par vache: <span id="widgetMoyenneVL">0 L</span></div>
+                </div>
+
+                <div class="widget success">
+                    <div class="widget-header">
+                        <h3 class="widget-title"><i class="fas fa-seedling"></i> Efficacité Alimentaire</h3>
+                        <span class="widget-subtitle">L/Kg MSI</span>
+                    </div>
+                    <div class="widget-value" id="widgetEfficacite">0.00</div>
+                    <div class="widget-subtitle">
+                        <span id="widgetEfficaciteStatus">-</span>
+                    </div>
+                </div>
+
+                <div class="widget info">
+                    <div class="widget-header">
+                        <h3 class="widget-title"><i class="fas fa-stethoscope"></i> Taux de Gestation</h3>
+                        <span class="widget-subtitle">Fertilité</span>
+                    </div>
+                    <div class="widget-value" id="widgetGestation">0%</div>
+                    <div class="widget-subtitle">Intervalle vêlage-vêlage: <span id="widgetIVV">0 jours</span></div>
+                </div>
+
+                <div class="widget warning">
+                    <div class="widget-header">
+                        <h3 class="widget-title"><i class="fas fa-money-bill-wave"></i> Coût Production</h3>
+                        <span class="widget-subtitle">Par litre</span>
+                    </div>
+                    <div class="widget-value" id="widgetCoutLitre">0 DA</div>
+                    <div class="widget-subtitle">Marge: <span id="widgetMarge">0 DA/L</span></div>
+                </div>
+            </div>
+
+            <!-- Quality Indicators -->
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-chart-bar"></i> Indicateurs de Qualité du Lait</h3>
+                <div class="quality-indicators">
+                    <div class="indicator-row">
+                        <div class="indicator-name">
+                            <i class="fas fa-percentage"></i>
+                            <span>Taux Butyreux (TB)</span>
+                        </div>
+                        <div class="indicator-value good" id="indicatorTB">0%</div>
+                    </div>
+                    <div class="indicator-row">
+                        <div class="indicator-name">
+                            <i class="fas fa-dna"></i>
+                            <span>Taux Protéique (TP)</span>
+                        </div>
+                        <div class="indicator-value good" id="indicatorTP">0%</div>
+                    </div>
+                    <div class="indicator-row">
+                        <div class="indicator-name">
+                            <i class="fas fa-bacteria"></i>
+                            <span>Cellules Somatiques</span>
+                        </div>
+                        <div class="indicator-value good" id="indicatorCellules">0 /ml</div>
+                    </div>
+                    <div class="indicator-row">
+                        <div class="indicator-name">
+                            <i class="fas fa-flask"></i>
+                            <span>Taux de Caséine</span>
+                        </div>
+                        <div class="indicator-value good" id="indicatorCaseine">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Production Tab -->
+        <div id="production" class="tab-content">
+            <div class="calculator-grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-cow"></i> Effectifs du Troupeau</h3>
+                    
+                    <div class="input-group">
+                        <label>Nombre de vaches laitières (VL)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="nbVaches" min="1" value="10" step="1">
+                            <span class="unit">têtes</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Vaches en production actuelle</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="vachesProduction" min="0" value="8" step="1">
+                            <span class="unit">têtes</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Génisses (> 12 mois)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="genisses" min="0" value="3" step="1">
+                            <span class="unit">têtes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-chart-line"></i> Production Laitière</h3>
+                    
+                    <div class="input-group">
+                        <label>Production journalière moyenne</label>
+                        <div class="input-row">
+                            <div class="input-with-unit">
+                                <input type="number" id="prodJournaliere" min="0" value="180" step="1">
+                                <span class="unit">L/jour</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Jours de lactation moyens</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="joursLactation" min="0" value="305" step="1">
+                            <span class="unit">jours</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Période de référence</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="periodeReference" min="1" value="365" step="1">
+                            <span class="unit">jours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-calculator"></i> Indicateurs de Production</h3>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Formule</th>
+                            <th>Valeur</th>
+                            <th>Cible</th>
+                            <th>Évaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Production annuelle totale</td>
+                            <td>Σ(Lait produit par vache)</td>
+                            <td id="prodTotale">0 L</td>
+                            <td>-</td>
+                            <td id="evalProdTotale">-</td>
+                        </tr>
+                        <tr>
+                            <td>Production moyenne/VL</td>
+                            <td>Production Totale / Nombre VL</td>
+                            <td id="prodMoyenneVL">0 L</td>
+                            <td>> 5,000 L</td>
+                            <td id="evalProdMoyenne">-</td>
+                        </tr>
+                        <tr>
+                            <td>Lait/VL présente et nourrie</td>
+                            <td>Production / VL en production</td>
+                            <td id="laitVLPresente">0 L</td>
+                            <td>> 6,000 L</td>
+                            <td id="evalLaitVL">-</td>
+                        </tr>
+                        <tr>
+                            <td>Jours de lactation moyens</td>
+                            <td>Σ(Jours lactation) / Nombre VL</td>
+                            <td id="joursLactationMoyens">0 jours</td>
+                            <td>300-305 jours</td>
+                            <td id="evalJoursLact">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Santé & Reproduction Tab -->
+        <div id="sante" class="tab-content">
+            <div class="calculator-grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-heart"></i> Reproduction</h3>
+                    
+                    <div class="input-group">
+                        <label>Vaches en reproduction</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="vachesReproduction" min="0" value="10" step="1">
+                            <span class="unit">têtes</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Vaches gestantes</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="vachesGestantes" min="0" value="7" step="1">
+                            <span class="unit">têtes</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Intervalle vêlage-vêlage moyen</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="intervalleVelage" min="0" value="395" step="1">
+                            <span class="unit">jours</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Âge au premier vêlage</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="agePremierVelage" min="0" value="28" step="1">
+                            <span class="unit">mois</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-procedures"></i> Santé du Troupeau</h3>
+                    
+                    <div class="input-group">
+                        <label>Vaches réformées (12 derniers mois)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="vachesReformees" min="0" value="2" step="1">
+                            <span class="unit">têtes</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Mortalité (12 derniers mois)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="mortalite" min="0" value="0" step="1">
+                            <span class="unit">têtes</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Nombre de vêlages (12 derniers mois)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="velages" min="0" value="8" step="1">
+                            <span class="unit">vêlages</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Taux de cellules somatiques</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="cellulesSomatiques" min="0" value="250000" step="1000">
+                            <span class="unit">/ml</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-clipboard-check"></i> Indicateurs Santé & Reproduction</h3>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Formule</th>
+                            <th>Valeur</th>
+                            <th>Cible</th>
+                            <th>Évaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Taux de gestation</td>
+                            <td>Vaches gestantes / Vaches reproduction</td>
+                            <td id="tauxGestation">0%</td>
+                            <td>> 60%</td>
+                            <td id="evalGestation">-</td>
+                        </tr>
+                        <tr>
+                            <td>Intervalle vêlage-vêlage (IVV)</td>
+                            <td>Moyenne entre deux vêlages</td>
+                            <td id="ivv">0 jours</td>
+                            <td>365-400 jours</td>
+                            <td id="evalIVV">-</td>
+                        </tr>
+                        <tr>
+                            <td>Âge au premier vêlage</td>
+                            <td>Âge de la génisse au 1er vêlage</td>
+                            <td id="ageVelage">0 mois</td>
+                            <td>24-26 mois</td>
+                            <td id="evalAgeVelage">-</td>
+                        </tr>
+                        <tr>
+                            <td>Taux de réforme</td>
+                            <td>Vaches réformées / Effectif total</td>
+                            <td id="tauxReforme">0%</td>
+                            <td>< 25%</td>
+                            <td id="evalReforme">-</td>
+                        </tr>
+                        <tr>
+                            <td>Taux de mortalité</td>
+                            <td>Vaches mortes / Effectif total</td>
+                            <td id="tauxMortalite">0%</td>
+                            <td>< 3%</td>
+                            <td id="evalMortalite">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Rentabilité Tab -->
+        <div id="economie" class="tab-content">
+            <div class="calculator-grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-money-bill-wave"></i> Revenus</h3>
+                    
+                    <div class="input-group">
+                        <label>Prix de vente du lait</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="prixLait" min="0" value="60" step="1">
+                            <span class="unit">DA/L</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Vente de veaux (nombre/an)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="venteVeaux" min="0" value="6" step="1">
+                            <span class="unit">têtes</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Prix moyen d'un veau</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="prixVeau" min="0" value="80000" step="1000">
+                            <span class="unit">DA</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Autres revenus (fumier, etc.)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="autresRevenus" min="0" value="50000" step="10000">
+                            <span class="unit">DA/an</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-balance-scale"></i> Coûts d'Alimentation</h3>
+                    
+                    <div class="input-group">
+                        <label>Coût aliment concentré</label>
+                        <div class="input-row">
+                            <div class="input-with-unit">
+                                <input type="number" id="coutConcentre" min="0" value="45" step="1">
+                                <span class="unit">DA/kg</span>
+                            </div>
+                            <div class="input-with-unit">
+                                <input type="number" id="qteConcentre" min="0" value="7" step="0.5">
+                                <span class="unit">kg/VL/j</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Coût fourrage</label>
+                        <div class="input-row">
+                            <div class="input-with-unit">
+                                <input type="number" id="coutFourrage" min="0" value="12" step="1">
+                                <span class="unit">DA/kg</span>
+                            </div>
+                            <div class="input-with-unit">
+                                <input type="number" id="qteFourrage" min="0" value="25" step="1">
+                                <span class="unit">kg/VL/j</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Matière Sèche Ingrée (MSI)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="msi" min="0" value="18" step="0.1">
+                            <span class="unit">kg MSI/VL/j</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-cogs"></i> Coûts Opérationnels</h3>
+                    
+                    <div class="input-group">
+                        <label>Main d'œuvre (mensuel)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="coutMainOeuvre" min="0" value="80000" step="5000">
+                            <span class="unit">DA/mois</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Énergie, eau, fuel</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="coutEnergie" min="0" value="30000" step="1000">
+                            <span class="unit">DA/mois</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Traitements & vaccinations</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="coutTraitements" min="0" value="150000" step="10000">
+                            <span class="unit">DA/an</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Location bâtiment</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="coutLocation" min="0" value="600000" step="50000">
+                            <span class="unit">DA/an</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-chart-pie"></i> Indicateurs Économiques</h3>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Formule</th>
+                            <th>Valeur</th>
+                            <th>Cible</th>
+                            <th>Évaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Marge sur Coût Alimentaire (MCA)</td>
+                            <td>Revenus lait - Coût alimentation</td>
+                            <td id="mca">0 DA</td>
+                            <td>> 0 DA</td>
+                            <td id="evalMCA">-</td>
+                        </tr>
+                        <tr>
+                            <td>Efficacité Alimentaire</td>
+                            <td>Lait produit / MSI totale</td>
+                            <td id="efficaciteAlim">0 L/kg MSI</td>
+                            <td>> 1.5 L/kg MSI</td>
+                            <td id="evalEfficacite">-</td>
+                        </tr>
+                        <tr>
+                            <td>Coût par litre de lait</td>
+                            <td>Charges totales / Production totale</td>
+                            <td id="coutParLitre">0 DA/L</td>
+                            <td>< 45 DA/L</td>
+                            <td id="evalCoutLitre">-</td>
+                        </tr>
+                        <tr>
+                            <td>Bénéfice net annuel</td>
+                            <td>Revenus totaux - Charges totales</td>
+                            <td id="beneficeNet">0 DA</td>
+                            <td>> 0 DA</td>
+                            <td id="evalBenefice">-</td>
+                        </tr>
+                        <tr>
+                            <td>Marge nette par litre</td>
+                            <td>Bénéfice net / Production totale</td>
+                            <td id="margeLitre">0 DA/L</td>
+                            <td>> 10 DA/L</td>
+                            <td id="evalMargeLitre">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Transformation Tab -->
+        <div id="transformation" class="tab-content">
+            <div class="calculator-grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-flask"></i> Qualité du Lait</h3>
+                    
+                    <div class="input-group">
+                        <label>Taux Butyreux (TB)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="tb" min="0" max="100" value="3.8" step="0.1">
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="note">(Matière Grasse - cible: 3.8-4.2%)</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Taux Protéique (TP)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="tp" min="0" max="100" value="3.2" step="0.1">
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="note">(Matière Protéique - cible: 3.2-3.5%)</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Taux de Caséine</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="caseine" min="0" max="100" value="2.6" step="0.1">
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="note">(≈ 80-85% du TP)</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Lait disponible pour transformation</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="laitTransformation" min="0" value="30000" step="1000">
+                            <span class="unit">L/an</span>
+                        </div>
+                        <div class="note">(Pourcentage de la production totale)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="products-grid">
+                <!-- Beurre -->
+                <div class="product-card butter">
+                    <div class="product-header">
+                        <div class="product-icon">
+                            <i class="fas fa-stroopwafel"></i>
+                        </div>
+                        <h3>Production de Beurre</h3>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Facteur d'extraction</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="facteurBeurre" min="0" max="1" value="0.85" step="0.01">
+                            <span class="unit">coeff</span>
+                        </div>
+                        <div class="note">(Efficacité d'extraction de la matière grasse)</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Prix de vente du beurre</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="prixBeurre" min="0" value="1800" step="50">
+                            <span class="unit">DA/kg</span>
+                        </div>
+                    </div>
+
+                    <div class="quality-indicators">
+                        <div class="indicator-row">
+                            <span>Rendement estimé</span>
+                            <span class="indicator-value" id="rendementBeurre">0 kg</span>
+                        </div>
+                        <div class="indicator-row">
+                            <span>Revenu potentiel</span>
+                            <span class="indicator-value" id="revenuBeurre">0 DA</span>
+                        </div>
+                        <div class="indicator-row">
+                            <span>Impact du TB</span>
+                            <span class="indicator-value good" id="impactTB">+0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fromage -->
+                <div class="product-card cheese">
+                    <div class="product-header">
+                        <div class="product-icon">
+                            <i class="fas fa-cheese"></i>
+                        </div>
+                        <h3>Production de Fromage</h3>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Type de fromage</label>
+                        <select id="typeFromage" style="width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <option value="pate_molle">Pâte molle (8-10 kg/100L)</option>
+                            <option value="pate_dure">Pâte dure (9-11 kg/100L)</option>
+                            <option value="frais">Fromage frais (15-20 kg/100L)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Rendement de base (pour TP 3.2%)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="rendementBaseFromage" min="0" value="9" step="0.1">
+                            <span class="unit">kg/100L</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Prix de vente du fromage</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="prixFromage" min="0" value="1200" step="50">
+                            <span class="unit">DA/kg</span>
+                        </div>
+                    </div>
+
+                    <div class="quality-indicators">
+                        <div class="indicator-row">
+                            <span>Rendement estimé</span>
+                            <span class="indicator-value" id="rendementFromage">0 kg</span>
+                        </div>
+                        <div class="indicator-row">
+                            <span>Revenu potentiel</span>
+                            <span class="indicator-value" id="revenuFromage">0 DA</span>
+                        </div>
+                        <div class="indicator-row">
+                            <span>Impact du TP</span>
+                            <span class="indicator-value good" id="impactTP">+0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yaourt -->
+                <div class="product-card yogurt">
+                    <div class="product-header">
+                        <div class="product-icon">
+                            <i class="fas fa-blender"></i>
+                        </div>
+                        <h3>Production de Yaourt</h3>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Format des pots</label>
+                        <select id="formatYaourt" style="width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <option value="125">125g</option>
+                            <option value="500">500g</option>
+                            <option value="1000">1kg</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Rendement (pots/L lait)</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="rendementYaourt" min="0" value="8" step="0.1">
+                            <span class="unit">pots/L</span>
+                        </div>
+                        <div class="note">(Pour pots de 125g)</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Prix de vente du yaourt</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="prixYaourt" min="0" value="150" step="10">
+                            <span class="unit">DA/pot</span>
+                        </div>
+                    </div>
+
+                    <div class="quality-indicators">
+                        <div class="indicator-row">
+                            <span>Production estimée</span>
+                            <span class="indicator-value" id="productionYaourt">0 pots</span>
+                        </div>
+                        <div class="indicator-row">
+                            <span>Revenu potentiel</span>
+                            <span class="indicator-value" id="revenuYaourt">0 DA</span>
+                        </div>
+                        <div class="indicator-row">
+                            <span>Impact de la qualité</span>
+                            <span class="indicator-value good" id="impactQualite">+0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Résumé Transformation -->
+            <div class="card" style="margin-top: 30px;">
+                <h3 class="card-title"><i class="fas fa-chart-pie"></i> Analyse Comparative de Valorisation</h3>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Mode de Valorisation</th>
+                            <th>Revenu Total</th>
+                            <th>Revenu/Litre</th>
+                            <th>Marge Supplémentaire</th>
+                            <th>Recommandation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Vente directe du lait</td>
+                            <td id="revenuLaitDirect">0 DA</td>
+                            <td id="revenuParLaitDirect">0 DA/L</td>
+                            <td>-</td>
+                            <td id="recoLaitDirect">-</td>
+                        </tr>
+                        <tr>
+                            <td>Transformation en beurre</td>
+                            <td id="revenuTotalBeurre">0 DA</td>
+                            <td id="revenuParLaitBeurre">0 DA/L</td>
+                            <td id="margeBeurre">+0%</td>
+                            <td id="recoBeurre">-</td>
+                        </tr>
+                        <tr>
+                            <td>Transformation en fromage</td>
+                            <td id="revenuTotalFromage">0 DA</td>
+                            <td id="revenuParLaitFromage">0 DA/L</td>
+                            <td id="margeFromage">+0%</td>
+                            <td id="recoFromage">-</td>
+                        </tr>
+                        <tr>
+                            <td>Transformation en yaourt</td>
+                            <td id="revenuTotalYaourt">0 DA</td>
+                            <td id="revenuParLaitYaourt">0 DA/L</td>
+                            <td id="margeYaourt">+0%</td>
+                            <td id="recoYaourt">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Calculate Button -->
+        <button class="btn btn-primary btn-block" id="calculerBtn" style="margin-top: 40px; margin-bottom: 40px;">
+            <i class="fas fa-sync-alt"></i> METTRE À JOUR TOUS LES CALCULS
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation entre les onglets
+            const tabs = document.querySelectorAll('.nav-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // Fonction de formatage des nombres
+            function formatNumber(num) {
+                return new Intl.NumberFormat('fr-DZ').format(Math.round(num));
+            }
+
+            function formatDecimal(num, decimals = 2) {
+                return new Intl.NumberFormat('fr-DZ', {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                }).format(num);
+            }
+
+            // Fonction d'évaluation
+            function evaluateValue(value, target, type = 'higher') {
+                const percentage = ((value - target) / target) * 100;
+                
+                if (type === 'higher') {
+                    if (value >= target * 1.1) return '🟢 Excellent';
+                    if (value >= target * 0.9) return '🟡 Bon';
+                    if (value >= target * 0.7) return '🟠 Acceptable';
+                    return '🔴 À améliorer';
+                } else {
+                    if (value <= target * 0.9) return '🟢 Excellent';
+                    if (value <= target * 1.1) return '🟡 Bon';
+                    if (value <= target * 1.3) return '🟠 Acceptable';
+                    return '🔴 À améliorer';
+                }
+            }
+
+            // Fonction principale de calcul
+            function calculerTousIndicateurs() {
+                // 1. CALCULS DE PRODUCTION
+                const nbVaches = parseInt(document.getElementById('nbVaches').value) || 0;
+                const vachesProduction = parseInt(document.getElementById('vachesProduction').value) || 0;
+                const prodJournaliere = parseFloat(document.getElementById('prodJournaliere').value) || 0;
+                const joursLactation = parseInt(document.getElementById('joursLactation').value) || 0;
+                const periodeReference = parseInt(document.getElementById('periodeReference').value) || 365;
+
+                // Production totale annuelle
+                const prodTotale = prodJournaliere * periodeReference;
+                
+                // Indicateurs de production
+                const prodMoyenneVL = prodTotale / nbVaches;
+                const laitVLPresente = prodTotale / vachesProduction;
+                const joursLactationMoyens = joursLactation;
+
+                // Mise à jour des valeurs de production
+                document.getElementById('prodTotale').textContent = formatNumber(prodTotale) + ' L';
+                document.getElementById('prodMoyenneVL').textContent = formatNumber(prodMoyenneVL) + ' L';
+                document.getElementById('laitVLPresente').textContent = formatNumber(laitVLPresente) + ' L';
+                document.getElementById('joursLactationMoyens').textContent = joursLactationMoyens + ' jours';
+
+                // Évaluations
+                document.getElementById('evalProdMoyenne').textContent = evaluateValue(prodMoyenneVL, 5000);
+                document.getElementById('evalLaitVL').textContent = evaluateValue(laitVLPresente, 6000);
+                document.getElementById('evalJoursLact').textContent = 
+                    joursLactationMoyens >= 300 && joursLactationMoyens <= 305 ? '🟢 Optimal' : '🟠 À ajuster';
+
+                // 2. CALCULS SANTÉ & REPRODUCTION
+                const vachesReproduction = parseInt(document.getElementById('vachesReproduction').value) || 0;
+                const vachesGestantes = parseInt(document.getElementById('vachesGestantes').value) || 0;
+                const intervalleVelage = parseInt(document.getElementById('intervalleVelage').value) || 0;
+                const agePremierVelage = parseInt(document.getElementById('agePremierVelage').value) || 0;
+                const vachesReformees = parseInt(document.getElementById('vachesReformees').value) || 0;
+                const mortalite = parseInt(document.getElementById('mortalite').value) || 0;
+                const cellulesSomatiques = parseInt(document.getElementById('cellulesSomatiques').value) || 0;
+
+                // Calcul des taux
+                const tauxGestation = (vachesGestantes / vachesReproduction) * 100;
+                const tauxReforme = (vachesReformees / nbVaches) * 100;
+                const tauxMortalite = (mortalite / nbVaches) * 100;
+
+                // Mise à jour des valeurs santé
+                document.getElementById('tauxGestation').textContent = formatDecimal(tauxGestation) + '%';
+                document.getElementById('ivv').textContent = intervalleVelage + ' jours';
+                document.getElementById('ageVelage').textContent = agePremierVelage + ' mois';
+                document.getElementById('tauxReforme').textContent = formatDecimal(tauxReforme) + '%';
+                document.getElementById('tauxMortalite').textContent = formatDecimal(tauxMortalite) + '%';
+
+                // Évaluations santé
+                document.getElementById('evalGestation').textContent = evaluateValue(tauxGestation, 60);
+                document.getElementById('evalIVV').textContent = 
+                    intervalleVelage >= 365 && intervalleVelage <= 400 ? '🟢 Bon' : '🟠 À améliorer';
+                document.getElementById('evalAgeVelage').textContent = 
+                    agePremierVelage <= 26 ? '🟢 Bon' : '🟠 Trop tardif';
+                document.getElementById('evalReforme').textContent = evaluateValue(tauxReforme, 25, 'lower');
+                document.getElementById('evalMortalite').textContent = evaluateValue(tauxMortalite, 3, 'lower');
+
+                // 3. CALCULS ÉCONOMIQUES
+                const prixLait = parseFloat(document.getElementById('prixLait').value) || 0;
+                const venteVeaux = parseInt(document.getElementById('venteVeaux').value) || 0;
+                const prixVeau = parseFloat(document.getElementById('prixVeau').value) || 0;
+                const autresRevenus = parseFloat(document.getElementById('autresRevenus').value) || 0;
+                
+                const coutConcentre = parseFloat(document.getElementById('coutConcentre').value) || 0;
+                const qteConcentre = parseFloat(document.getElementById('qteConcentre').value) || 0;
+                const coutFourrage = parseFloat(document.getElementById('coutFourrage').value) || 0;
+                const qteFourrage = parseFloat(document.getElementById('qteFourrage').value) || 0;
+                const msi = parseFloat(document.getElementById('msi').value) || 0;
+                
+                const coutMainOeuvre = parseFloat(document.getElementById('coutMainOeuvre').value) || 0;
+                const coutEnergie = parseFloat(document.getElementById('coutEnergie').value) || 0;
+                const coutTraitements = parseFloat(document.getElementById('coutTraitements').value) || 0;
+                const coutLocation = parseFloat(document.getElementById('coutLocation').value) || 0;
+
+                // Calculs économiques
+                const revenuLait = prodTotale * prixLait;
+                const revenuVeaux = venteVeaux * prixVeau;
+                const revenuTotal = revenuLait + revenuVeaux + autresRevenus;
+
+                const coutAlimentationJour = (qteConcentre * coutConcentre + qteFourrage * coutFourrage) * nbVaches;
+                const coutAlimentationAnnuel = coutAlimentationJour * 365;
+                
+                const coutMainOeuvreAnnuel = coutMainOeuvre * 12;
+                const coutEnergieAnnuel = coutEnergie * 12;
+                
+                const chargesTotales = coutAlimentationAnnuel + coutMainOeuvreAnnuel + 
+                                      coutEnergieAnnuel + coutTraitements + coutLocation;
+
+                const mca = revenuLait - coutAlimentationAnnuel;
+                const msiTotale = msi * nbVaches * 365;
+                const efficaciteAlim = prodTotale / msiTotale;
+                const coutParLitre = chargesTotales / prodTotale;
+                const beneficeNet = revenuTotal - chargesTotales;
+                const margeLitre = beneficeNet / prodTotale;
+
+                // Mise à jour des valeurs économiques
+                document.getElementById('mca').textContent = formatNumber(mca) + ' DA';
+                document.getElementById('efficaciteAlim').textContent = formatDecimal(efficaciteAlim) + ' L/kg MSI';
+                document.getElementById('coutParLitre').textContent = formatDecimal(coutParLitre) + ' DA/L';
+                document.getElementById('beneficeNet').textContent = formatNumber(beneficeNet) + ' DA';
+                document.getElementById('margeLitre').textContent = formatDecimal(margeLitre) + ' DA/L';
+
+                // Évaluations économiques
+                document.getElementById('evalMCA').textContent = mca > 0 ? '🟢 Rentable' : '🔴 Déficitaire';
+                document.getElementById('evalEfficacite').textContent = evaluateValue(efficaciteAlim, 1.5);
+                document.getElementById('evalCoutLitre').textContent = evaluateValue(coutParLitre, 45, 'lower');
+                document.getElementById('evalBenefice').textContent = beneficeNet > 0 ? '🟢 Rentable' : '🔴 Déficitaire';
+                document.getElementById('evalMargeLitre').textContent = evaluateValue(margeLitre, 10);
+
+                // 4. CALCULS TRANSFORMATION
+                const tb = parseFloat(document.getElementById('tb').value) || 0;
+                const tp = parseFloat(document.getElementById('tp').value) || 0;
+                const caseine = parseFloat(document.getElementById('caseine').value) || 0;
+                const laitTransformation = parseFloat(document.getElementById('laitTransformation').value) || 0;
+
+                // Mise à jour des indicateurs de qualité
+                document.getElementById('indicatorTB').textContent = tb + '%';
+                document.getElementById('indicatorTP').textContent = tp + '%';
+                document.getElementById('indicatorCaseine').textContent = caseine + '%';
+                document.getElementById('indicatorCellules').textContent = formatNumber(cellulesSomatiques) + ' /ml';
+
+                // Évaluation qualité
+                const updateIndicator = (elementId, value, minGood, minAcceptable) => {
+                    const element = document.getElementById(elementId);
+                    if (value >= minGood) {
+                        element.className = 'indicator-value good';
+                    } else if (value >= minAcceptable) {
+                        element.className = 'indicator-value warning';
+                    } else {
+                        element.className = 'indicator-value danger';
+                    }
+                };
+
+                updateIndicator('indicatorTB', tb, 3.8, 3.5);
+                updateIndicator('indicatorTP', tp, 3.2, 3.0);
+                updateIndicator('indicatorCaseine', caseine, 2.6, 2.4);
+                
+                // Cellules somatiques (moins c'est mieux)
+                if (cellulesSomatiques < 200000) {
+                    document.getElementById('indicatorCellules').className = 'indicator-value good';
+                } else if (cellulesSomatiques < 400000) {
+                    document.getElementById('indicatorCellules').className = 'indicator-value warning';
+                } else {
+                    document.getElementById('indicatorCellules').className = 'indicator-value danger';
+                }
+
+                // Calculs transformation Beurre
+                const facteurBeurre = parseFloat(document.getElementById('facteurBeurre').value) || 0;
+                const prixBeurre = parseFloat(document.getElementById('prixBeurre').value) || 0;
+                
+                // Rendement beurre = (lait * TB/100) * facteur d'extraction
+                const rendementBeurre = (laitTransformation * (tb / 100)) * facteurBeurre;
+                const revenuBeurre = rendementBeurre * prixBeurre;
+                const impactTB = ((tb - 3.8) / 3.8) * 100;
+
+                document.getElementById('rendementBeurre').textContent = formatDecimal(rendementBeurre) + ' kg';
+                document.getElementById('revenuBeurre').textContent = formatNumber(revenuBeurre) + ' DA';
+                document.getElementById('impactTB').textContent = (impactTB >= 0 ? '+' : '') + formatDecimal(impactTB) + '%';
+
+                // Calculs transformation Fromage
+                const typeFromage = document.getElementById('typeFromage').value;
+                const rendementBaseFromage = parseFloat(document.getElementById('rendementBaseFromage').value) || 0;
+                const prixFromage = parseFloat(document.getElementById('prixFromage').value) || 0;
+                
+                // Ajustement du rendement selon le TP
+                const rendementFromage = (laitTransformation / 100) * rendementBaseFromage * (tp / 3.2);
+                const revenuFromage = rendementFromage * prixFromage;
+                const impactTP = ((tp - 3.2) / 3.2) * 100;
+
+                document.getElementById('rendementFromage').textContent = formatDecimal(rendementFromage) + ' kg';
+                document.getElementById('revenuFromage').textContent = formatNumber(revenuFromage) + ' DA';
+                document.getElementById('impactTP').textContent = (impactTP >= 0 ? '+' : '') + formatDecimal(impactTP) + '%';
+
+                // Calculs transformation Yaourt
+                const formatYaourt = parseInt(document.getElementById('formatYaourt').value) || 125;
+                const rendementYaourt = parseFloat(document.getElementById('rendementYaourt').value) || 0;
+                const prixYaourt = parseFloat(document.getElementById('prixYaourt').value) || 0;
+                
+                // Ajustement du rendement selon le format
+                const facteurFormat = 125 / formatYaourt;
+                const productionYaourt = laitTransformation * rendementYaourt * facteurFormat;
+                const revenuYaourt = productionYaourt * prixYaourt;
+                const impactQualite = ((tp - 3.2) + (tb - 3.8)) * 10;
+
+                document.getElementById('productionYaourt').textContent = formatNumber(productionYaourt) + ' pots';
+                document.getElementById('revenuYaourt').textContent = formatNumber(revenuYaourt) + ' DA';
+                document.getElementById('impactQualite').textContent = (impactQualite >= 0 ? '+' : '') + formatDecimal(impactQualite) + '%';
+
+                // 5. ANALYSE COMPARATIVE
+                const revenuLaitDirect = laitTransformation * prixLait;
+                const revenuParLaitDirect = prixLait;
+                
+                const revenuParLaitBeurre = revenuBeurre / laitTransformation;
+                const margeBeurrePct = ((revenuParLaitBeurre - revenuParLaitDirect) / revenuParLaitDirect) * 100;
+                
+                const revenuParLaitFromage = revenuFromage / laitTransformation;
+                const margeFromagePct = ((revenuParLaitFromage - revenuParLaitDirect) / revenuParLaitDirect) * 100;
+                
+                const revenuParLaitYaourt = revenuYaourt / laitTransformation;
+                const margeYaourtPct = ((revenuParLaitYaourt - revenuParLaitDirect) / revenuParLaitDirect) * 100;
+
+                // Mise à jour tableau comparatif
+                document.getElementById('revenuLaitDirect').textContent = formatNumber(revenuLaitDirect) + ' DA';
+                document.getElementById('revenuParLaitDirect').textContent = formatDecimal(revenuParLaitDirect) + ' DA/L';
+                
+                document.getElementById('revenuTotalBeurre').textContent = formatNumber(revenuBeurre) + ' DA';
+                document.getElementById('revenuParLaitBeurre').textContent = formatDecimal(revenuParLaitBeurre) + ' DA/L';
+                document.getElementById('margeBeurre').textContent = '+' + formatDecimal(margeBeurrePct) + '%';
+                
+                document.getElementById('revenuTotalFromage').textContent = formatNumber(revenuFromage) + ' DA';
+                document.getElementById('revenuParLaitFromage').textContent = formatDecimal(revenuParLaitFromage) + ' DA/L';
+                document.getElementById('margeFromage').textContent = '+' + formatDecimal(margeFromagePct) + '%';
+                
+                document.getElementById('revenuTotalYaourt').textContent = formatNumber(revenuYaourt) + ' DA';
+                document.getElementById('revenuParLaitYaourt').textContent = formatDecimal(revenuParLaitYaourt) + ' DA/L';
+                document.getElementById('margeYaourt').textContent = '+' + formatDecimal(margeYaourtPct) + '%';
+
+                // Recommandations
+                const meilleurProduit = Math.max(margeBeurrePct, margeFromagePct, margeYaourtPct);
+                let recommendation = '';
+                
+                if (meilleurProduit === margeBeurrePct) {
+                    recommendation = '🟡 Beurre recommandé (meilleure marge)';
+                } else if (meilleurProduit === margeFromagePct) {
+                    recommendation = '🟡 Fromage recommandé (meilleure marge)';
+                } else {
+                    recommendation = '🟡 Yaourt recommandé (meilleure marge)';
+                }
+
+                document.getElementById('recoLaitDirect').textContent = '🟢 Base de comparaison';
+                document.getElementById('recoBeurre').textContent = margeBeurrePct > 20 ? '🟢 Très rentable' : '🟠 Rentabilité moyenne';
+                document.getElementById('recoFromage').textContent = margeFromagePct > 25 ? '🟢 Excellent potentiel' : '🟡 Bonne option';
+                document.getElementById('recoYaourt').textContent = margeYaourtPct > 15 ? '🟢 Bon pour diversification' : '🟠 À considérer';
+
+                // 6. MISE À JOUR TABLEAU DE BORD
+                document.getElementById('widgetProduction').textContent = formatNumber(prodTotale) + ' L';
+                document.getElementById('widgetMoyenneVL').textContent = formatNumber(prodMoyenneVL) + ' L';
+                document.getElementById('widgetEfficacite').textContent = formatDecimal(efficaciteAlim);
+                document.getElementById('widgetGestation').textContent = formatDecimal(tauxGestation) + '%';
+                document.getElementById('widgetIVV').textContent = intervalleVelage + ' jours';
+                document.getElementById('widgetCoutLitre').textContent = formatDecimal(coutParLitre) + ' DA';
+                document.getElementById('widgetMarge').textContent = formatDecimal(margeLitre) + ' DA/L';
+
+                // Évaluation efficacité alimentaire
+                const efficaciteStatus = efficaciteAlim > 1.5 ? '🟢 Excellente' : 
+                                        efficaciteAlim > 1.2 ? '🟡 Bonne' : 
+                                        efficaciteAlim > 0.9 ? '🟠 Acceptable' : '🔴 À améliorer';
+                document.getElementById('widgetEfficaciteStatus').textContent = efficaciteStatus;
+            }
+
+            // Initialisation des calculs
+            calculerTousIndicateurs();
+
+            // Écouteurs d'événements
+            document.getElementById('calculerBtn').addEventListener('click', calculerTousIndicateurs);
+
+            // Mise à jour en temps réel pour certains champs
+            const inputs = document.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    // Recalculer si c'est un champ important
+                    const importantFields = ['nbVaches', 'prodJournaliere', 'prixLait', 'tb', 'tp'];
+                    if (importantFields.some(field => this.id.includes(field))) {
+                        calculerTousIndicateurs();
+                    }
+                });
+            });
+
+            // Auto-calcul de la caséine si non spécifiée
+            document.getElementById('tp').addEventListener('input', function() {
+                const tp = parseFloat(this.value) || 0;
+                const caseineInput = document.getElementById('caseine');
+                if (!caseineInput.value || parseFloat(caseineInput.value) === 0) {
+                    caseineInput.value = (tp * 0.82).toFixed(1); // 82% du TP est de la caséine
+                }
+                calculerTousIndicateurs();
+            });
+
+            // Ajustement automatique du lait pour transformation
+            document.getElementById('prodJournaliere').addEventListener('input', function() {
+                const prodJournaliere = parseFloat(this.value) || 0;
+                const periodeReference = parseInt(document.getElementById('periodeReference').value) || 365;
+                const prodTotale = prodJournaliere * periodeReference;
+                
+                // Par défaut, 30% de la production pour transformation
+                const laitTransformation = document.getElementById('laitTransformation');
+                laitTransformation.value = Math.round(prodTotale * 0.3);
+                calculerTousIndicateurs();
+            });
+        });
+    </script>
+    <div style="margin-top:60px; padding:30px; border-top:2px solid #e65100; background:#f9f9f9; text-align:center; font-family:Arial, sans-serif; display:block; clear:both;">
+        <p style="margin:0; font-size:18px; font-weight:bold; color:#333;">M.Sc Adlane Belouam</p>
+        <p style="margin:2px 0; font-size:14px; color:#e65100; font-weight:bold;">Research and Development Director</p>
+        <p style="margin:5px 0; font-size:14px; color:#555;">Inoiatech Biocybernetics - Algeria</p>
+        <a href="https://wa.me/213559609101" style="display:inline-block; margin-top:15px; padding:12px 25px; background:#25D366; color:#fff; text-decoration:none; border-radius:5px; font-weight:bold;">
+            Direct WhatsApp: +213 559 609 101
+        </a>
+		<script src="app.js"></script>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log('SW enregistré'))
+                .catch(err => console.log('Erreur SW', err));
+        });
+    }
+</script>
+    </div></body>
+</html>
